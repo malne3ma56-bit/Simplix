@@ -111,6 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
+      alert('السبب الحقيقي: ' + error.message + ' (status: ' + error.status + ')');
       return { error: 'auth.error.invalid' };
     }
     if (data.user) {
