@@ -72,7 +72,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: 'auth.error.weakPassword' };
       return { error: error.message };
     }
-    // Email confirmation enabled: user created but no session
     if (data.user && !data.session) {
       return { error: 'auth.error.confirmEmail' };
     }
